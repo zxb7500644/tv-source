@@ -155,10 +155,12 @@ def parse(text, origin):
 # ---------------- 探测和复核 ----------------
 # 观看端重复测试时这些 CCTV-3 入口重置连接。仅排除对应频道，不影响其他台。
 EXCLUDED_HOSTS = {
-    "CCTV-3": {"69.30.245.50", "173.208.212.130", "204.12.221.218", "198.204.228.26"},
+    "CCTV-3": {
+        "69.30.245.50", "173.208.212.130", "204.12.221.218", "198.204.228.26", "192.151.150.154",
+    },
 }
 
-# 只调整同分辨率线路的优先级，地址仍取自当日上游并复核。
+# 观看端验证过的主机。仍从当日上游获取播放地址，全部失效时再尝试其他主机。
 PREFERRED_HOSTS = {
     "CCTV-3": (
         "shangyan-livod-cdn.cmsrict.com",
@@ -230,10 +232,13 @@ def probe_all(pool, workers, timeout):
         results = []
         failures = 0
         for entry in batch:
-            if failures >= 4:
+            preferred = entry["host"] in PREFERRED_HOSTS.get(entry["ch"], ())
+            if failures >= 4 and not preferred:
                 results.append({"tier": "skipped"})
                 continue
             result = probe(entry, timeout)
+            if preferred and result["tier"] == "unreachable":
+                result = probe(entry, timeout)
             results.append(result)
             if result["tier"] == "unreachable":
                 failures += 1
@@ -326,9 +331,16 @@ def label(e):
 
 def select_live(decoded, per, workers, timeout):
     candidates = defaultdict(list)
+    fallback = defaultdict(list)
     for entry in decoded:
         e = classify(entry)
-        candidates[e["ch"]].append(e)
+        ch = e["ch"]
+        entries = candidates[ch]
+        preferred = PREFERRED_HOSTS.get(ch)
+        if preferred and e["host"] not in preferred and not is_uhd(e):
+            fallback[ch].append(e)
+        else:
+            entries.append(e)
 
     # 先复核每台的高画质候选。未通过时继续从同频道候选里补位。
     picked = defaultdict(list)
@@ -337,6 +349,9 @@ def select_live(decoded, per, workers, timeout):
         while True:
             batch = []
             for ch, entries in candidates.items():
+                # 每台最多保留 per 条。已有观看端可用线路时，不用仅云端验证的线路凑数。
+                if not entries and not picked[ch] and ch in fallback:
+                    entries.extend(fallback.pop(ch))
                 slots = per - len(picked[ch])
                 hosts = {host for item in picked[ch] for host in route_hosts(item)}
                 for _ in range(min(slots, len(entries))):

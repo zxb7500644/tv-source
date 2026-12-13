@@ -111,7 +111,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual([(e["ch"], e["host"]) for e in entries],
                          [("CCTV-1", "tv.test"), ("CCTV-3", "other.test")])
 
-    def test_viewer_preference_still_requires_live_checks_and_independent_backups(self):
+    def test_viewer_routes_are_checked_before_using_cloud_only_fallbacks(self):
         base = dict(ch="CCTV-3", grp="央视", w=1920, h=1080, codec="h264", scan="p",
                     depth=8, hdr="", ms=1, mbps=8, fps=25, host="relay", media_host="edge", url="a")
         alias = dict(base, host="another", url="b")
@@ -125,9 +125,22 @@ class BuildTest(unittest.TestCase):
         with patch.dict(build.PREFERRED_HOSTS, {"CCTV-3": ("offline", "local")}), \
              patch("build.confirm_live", side_effect=recheck):
             picked, checked = build.select_live([base, alias, direct, bad, other], 3, 2, 5)
-            self.assertEqual(checked, 4)
-            self.assertEqual(picked["CCTV-3"], [direct, base, other])
+            self.assertEqual(checked, 2)
+            self.assertEqual(picked["CCTV-3"], [direct])
+            picked, checked = build.select_live([base, bad, alias, other], 2, 2, 5)
+            self.assertEqual(checked, 3)
+            self.assertEqual(picked["CCTV-3"], [base, other])
+            picked, checked = build.select_live([base], 5, 2, 5)
+            self.assertEqual(picked["CCTV-3"], [base])
             self.assertLess(build.rank(base), build.rank(dict(direct, h=720, w=1280)))
+
+    def test_viewer_route_retries_a_transient_connection_failure(self):
+        item = dict(ch="CCTV-3", host="local")
+        with patch.dict(build.PREFERRED_HOSTS, {"CCTV-3": ("local",)}), \
+             patch("build.probe", side_effect=[{"tier": "unreachable"}, {"tier": "decoded"}]):
+            decoded, counts = build.probe_all([item], 1, 5)
+        self.assertEqual(len(decoded), 1)
+        self.assertEqual(counts.total(), 1)
 
     def test_fongmi_groups_hd_and_uhd_backups_without_changing_all(self):
         uhd = dict(ch="CCTV-4K", grp="央视4K", w=3840, h=2160, scan="p", codec="hevc",
