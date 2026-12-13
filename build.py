@@ -153,6 +153,23 @@ def parse(text, origin):
 
 
 # ---------------- 探测和复核 ----------------
+# 观看端重复测试时这些 CCTV-3 入口重置连接。仅排除对应频道，不影响其他台。
+EXCLUDED_HOSTS = {
+    "CCTV-3": {"69.30.245.50", "173.208.212.130", "204.12.221.218", "198.204.228.26"},
+}
+
+# 只调整同分辨率线路的优先级，地址仍取自当日上游并复核。
+PREFERRED_HOSTS = {
+    "CCTV-3": (
+        "shangyan-livod-cdn.cmsrict.com",
+        "153.0.171.163",
+        "221.7.175.154",
+        "222.223.41.27",
+        "113.195.172.192",
+    ),
+}
+
+
 def collect(documents):
     # 先识别频道再去重，防止同一地址被上游的无关条目抢占。
     pool = {}
@@ -174,6 +191,8 @@ def collect(documents):
                 if re.search(r"(?:[?&](?:password|username|user_id|msisdn)=|/v2/live/[^/]+/[^/]+/)", url, re.I):
                     continue
             except ValueError:
+                continue
+            if host in EXCLUDED_HOSTS.get(ch, ()):
                 continue
             if url in pool:
                 old = pool[url]
@@ -274,10 +293,18 @@ def classify(entry):
     return e
 
 
+def route_hosts(entry):
+    return entry["host"], entry.get("media_host") or entry["host"]
+
+
 def rank(e, used_hosts=()):
-    """在已解码的线路中优先考虑画质，耗时只用于同档比较。"""
-    return (-e["h"], -e["w"], e["scan"] != "p", e.get("slow", False),
-            e["host"] in used_hosts, -e["fps"],
+    """优先画质，同档备线尽量分散到不同入口和分片主机。"""
+    preferred = PREFERRED_HOSTS.get(e["ch"], ())
+    priority = preferred.index(e["host"]) if e["host"] in preferred else len(preferred)
+    host, media = route_hosts(e)
+    shared = host in used_hosts or media in used_hosts
+    return (-e["h"], -e["w"], shared, priority, e["scan"] != "p", e.get("slow", False),
+            bool(used_hosts) and media != host, -e["fps"],
             not e["hdr"], -e["depth"], -e["mbps"], e["ms"], e["url"])
 
 
@@ -311,12 +338,11 @@ def select_live(decoded, per, workers, timeout):
             batch = []
             for ch, entries in candidates.items():
                 slots = per - len(picked[ch])
-                hosts = {item["host"] for item in picked[ch]}
+                hosts = {host for item in picked[ch] for host in route_hosts(item)}
                 for _ in range(min(slots, len(entries))):
-                    # 同分辨率、同扫描方式下，优先从不同服务器补充备线。
                     candidate = min(entries, key=lambda item: rank(item, hosts))
                     entries.remove(candidate)
-                    hosts.add(candidate["host"])
+                    hosts.update(route_hosts(candidate))
                     batch.append(candidate)
             if not batch:
                 break

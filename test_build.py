@@ -72,10 +72,13 @@ class HlsTest(unittest.TestCase):
     def test_bitrate_uses_whole_segment(self):
         sample = io.BytesIO(bytes(500000))
         sample.status = 200
+        sample.url = "https://cdn.test/live.ts"
         sample.headers = {"Content-Length": "24000000"}
         pl = hls.Playlist("playlist", "segment", 5, "", 1, 5)
         with patch("hls.open_url", return_value=sample), patch("hls.decode", return_value={"h": 2160}):
-            self.assertEqual(hls.inspect_segment(pl, 2)["mbps"], 38.4)
+            info = hls.inspect_segment(pl, 2)
+        self.assertEqual(info["mbps"], 38.4)
+        self.assertEqual(info["media_host"], "cdn.test")
         self.assertEqual(hls.segment_bitrate(0, 5), 0)
 
     def test_uhd_transfer_risk(self):
@@ -101,6 +104,31 @@ class HlsTest(unittest.TestCase):
 
 
 class BuildTest(unittest.TestCase):
+    def test_viewer_exclusion_is_scoped_to_one_channel(self):
+        feed = "CCTV3,http://tv.test/3\nCCTV1,http://tv.test/1\nCCTV3,http://other.test/3"
+        with patch.dict(build.EXCLUDED_HOSTS, {"CCTV-3": {"tv.test"}}):
+            entries = build.collect([(feed, "test")])
+        self.assertEqual([(e["ch"], e["host"]) for e in entries],
+                         [("CCTV-1", "tv.test"), ("CCTV-3", "other.test")])
+
+    def test_viewer_preference_still_requires_live_checks_and_independent_backups(self):
+        base = dict(ch="CCTV-3", grp="央视", w=1920, h=1080, codec="h264", scan="p",
+                    depth=8, hdr="", ms=1, mbps=8, fps=25, host="relay", media_host="edge", url="a")
+        alias = dict(base, host="another", url="b")
+        direct = dict(base, host="local", media_host="local", url="c", mbps=3)
+        bad = dict(base, host="offline", media_host="offline", url="d")
+        other = dict(base, host="backup", media_host="second", url="e", mbps=2)
+
+        def recheck(entry, timeout):
+            return None if entry == bad else entry
+
+        with patch.dict(build.PREFERRED_HOSTS, {"CCTV-3": ("offline", "local")}), \
+             patch("build.confirm_live", side_effect=recheck):
+            picked, checked = build.select_live([base, alias, direct, bad, other], 3, 2, 5)
+            self.assertEqual(checked, 4)
+            self.assertEqual(picked["CCTV-3"], [direct, base, other])
+            self.assertLess(build.rank(base), build.rank(dict(direct, h=720, w=1280)))
+
     def test_fongmi_groups_hd_and_uhd_backups_without_changing_all(self):
         uhd = dict(ch="CCTV-4K", grp="央视4K", w=3840, h=2160, scan="p", codec="hevc",
                    depth=10, hdr="HLG", fps=50, mbps=38.2, slow=True, ms=800,
