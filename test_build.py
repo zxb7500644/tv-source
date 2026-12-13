@@ -101,6 +101,31 @@ class HlsTest(unittest.TestCase):
 
 
 class BuildTest(unittest.TestCase):
+    def test_fongmi_groups_hd_and_uhd_backups_without_changing_all(self):
+        uhd = dict(ch="CCTV-4K", grp="央视4K", w=3840, h=2160, scan="p", codec="hevc",
+                   depth=10, hdr="HLG", fps=50, mbps=38.2, slow=True, ms=800,
+                   url="https://tv.test/uhd?a=1&b=2", logo="")
+        hd = dict(uhd, grp="央视", w=1920, h=1080, codec="h264", depth=8, hdr="",
+                  mbps=4.2, slow=False, url="https://tv.test/hd", logo="https://tv.test/logo.png")
+        other = dict(hd, ch="湖南卫视", grp="卫视", url="https://tv.test/hunan", mbps=0)
+        picked = {"CCTV-4K": [uhd, hd], "湖南卫视": [other]}
+        with tempfile.TemporaryDirectory() as folder:
+            args = SimpleNamespace(out=folder, epg="https://tv.test/epg.xml")
+            build.publish(args, picked, build.Counter(decoded=3), 3, [])
+            live = (Path(folder) / "fongmi.m3u").read_text(encoding="utf-8").splitlines()
+            original = (Path(folder) / "all.m3u").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(live[0], original[0])
+        self.assertEqual(live[1], live[3])
+        self.assertIn('tvg-logo="https://tv.test/logo.png"', live[1])
+        self.assertTrue(live[1].endswith('group-title="央视4K",CCTV-4K'))
+        self.assertTrue(live[5].endswith('group-title="卫视",湖南卫视'))
+        self.assertEqual([url.split("$")[0] for url in live[2::2]], original[2::2])
+        self.assertEqual([url.split("$")[1] for url in live[2::2]], [
+            "线路1 2160p HEVC HLG 38.2Mbps 缓冲风险", "线路2 1080p H264 4.2Mbps", "线路1 1080p H264"
+        ])
+        self.assertIn('group-title="央视",CCTV-4K [1920x1080p|', original[3])
+        self.assertEqual(original[2::2], [uhd["url"], hd["url"], other["url"]])
+
     def test_recheck_reopens_original_and_decodes_new_segment(self):
         first = hls.Playlist("redirect", "old.ts", 2, "old.ts", 10, 2)
         second = hls.Playlist("redirect", "new.ts", 2, "new.ts", 11, 2)

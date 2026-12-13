@@ -333,16 +333,47 @@ CCTV_ORDER.extend(["CCTV-4K", "CCTV-8K", "CCTV-16 4K", "CGTN", "CGTN 纪录"])
 ORDER = {ch: index for index, ch in enumerate(CCTV_ORDER)}
 
 
-def emit(path, items, epg):
+def fongmi_line(number, e):
+    details = [f"线路{number}", f'{e["h"]}{e["scan"]}', e["codec"].upper()]
+    if e["hdr"]:
+        details.append(e["hdr"])
+    if e["mbps"]:
+        details.append(f'{e["mbps"]:g}Mbps')
+    if e.get("slow"):
+        details.append("缓冲风险")
+    return e["url"] + "$" + " ".join(details)
+
+
+def fongmi_rows(ordered):
+    # 影视按分组和逗号后的显示名合并频道，线路说明放在地址的 $ 后面。
+    groups = defaultdict(list)
+    for entries in ordered.values():
+        groups[entries[0]["grp"]].append(entries)
+    for group, channels in groups.items():
+        for entries in channels:
+            name = entries[0]["ch"]
+            logo = next((e["logo"] for e in entries if e["logo"]), "")
+            for number, e in enumerate(entries, 1):
+                yield name, group, logo, name, fongmi_line(number, e)
+
+
+def write_playlist(path, rows, epg):
     with path.open("w", encoding="utf-8", newline="\n") as f:
         f.write(f'#EXTM3U x-tvg-url="{epg}"\n')
-        for e in items:
-            tags = f'tvg-name="{e["ch"]}"'
-            if e["logo"].startswith(("http://", "https://")) and '"' not in e["logo"]:
-                tags += f' tvg-logo="{e["logo"]}"'
-            tags += f' group-title="{e["grp"]}"'
-            f.write(f'#EXTINF:-1 {tags},{e["ch"]}{label(e)}\n{e["url"]}\n')
-    print(f"  -> {path} ({len(items)} 条)")
+        count = 0
+        for name, group, logo, title, url in rows:
+            tags = f'tvg-name="{name}"'
+            if logo.startswith(("http://", "https://")) and '"' not in logo:
+                tags += f' tvg-logo="{logo}"'
+            tags += f' group-title="{group}"'
+            f.write(f'#EXTINF:-1 {tags},{title}\n{url}\n')
+            count += 1
+    print(f"  -> {path} ({count} 条)")
+
+
+def emit(path, items, epg):
+    rows = ((e["ch"], e["grp"], e["logo"], e["ch"] + label(e), e["url"]) for e in items)
+    write_playlist(path, rows, epg)
 
 
 def report(path, picked, counts, checked, feeds):
@@ -397,6 +428,7 @@ def publish(args, picked, counts, checked, feeds):
     out.mkdir(parents=True, exist_ok=True)
     for name, items in lists.items():
         emit(out / (name + ".m3u"), items, args.epg)
+    write_playlist(out / "fongmi.m3u", fongmi_rows(ordered), args.epg)
     report(out / "report.md", ordered, counts, checked, feeds)
 
 

@@ -8,12 +8,17 @@
 
 | 订阅 | 收录规则 |
 |---|---|
+| [影视 / FongMi 多线路](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/fongmi.m3u) | 在支持同名合并的影视 TV 中，每个频道显示一次，保留全部备线 |
 | [首选线路](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/best.m3u) | 每个频道一条，方便快速切台 |
 | [4K 与 8K](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/4k.m3u) | 只收录实际解码宽度至少 3840、高度至少 2160 的线路 |
 | [1080p](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/1080p.m3u) | 只收录 1920×1080 逐行视频 |
 | [央视](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/cctv.m3u) | CCTV 和 CGTN，包含可用备线 |
 | [卫视](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/satellite.m3u) | 卫视频道和可用备线 |
 | [全部线路](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/all.m3u) | 每台最多五条，包含其他分类 |
+
+使用影视 TV 时，将原来的 `all.m3u` 订阅地址替换成 `fongmi.m3u` 并刷新。多线路频道可在播放控制栏选择线路，支持方向键切线的版本也可在直播全屏时按左右键。只有一条可用线路的频道不会显示切换按钮。
+
+影视版沿用全部线路的排序，统一同一频道的分组和显示名，画质与码率放在播放地址末尾的 `$线路1` 等标签中。其他播放器若不支持这种标签，请选用通用订阅。
 
 无法访问 GitHub 原始文件时，可以尝试 [jsDelivr 镜像](https://cdn.jsdelivr.net/gh/zxb7500644/tv-source@main/output/all.m3u)。镜像可能延迟更新。播放器是否自动切换备线取决于播放器自身的支持。
 
