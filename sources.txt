@@ -1,0 +1,19 @@
+# 上游直播源清单（一行一个地址）
+# 构建脚本自动走 直连 -> gh-proxy.com -> gh.bravetimes.cn -> ghfast.top -> jsDelivr 回退
+
+# 每日自动构建，央视/卫视分开，条目自带 response-time（最稳）
+https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_cctv.m3u8
+https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_province.m3u8
+https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_pay.m3u8
+
+# 每日更新，IPTV4 / IPTV6 双栈
+https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
+
+# 高频 Live Update，4K 源主要来源
+https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/others.txt
+
+# iptv-org 全球库
+https://raw.githubusercontent.com/iptv-org/iptv/master/streams/cn.m3u
+
+# 人工维护，2~3 天一更
+https://myernestlu.github.io/zby.txt
