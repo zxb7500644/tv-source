@@ -1,94 +1,46 @@
-# tv-source — 央视全频道 + 卫视全频道 直播源（GitHub Actions 每日自动构建）
+# tv-source
 
-每天 UTC 21:20（北京 05:20）自动跑一遍：拉上游 → 归一化频道 → 逐条探测真实分辨率/码率 → 每台按画质排序取前 5 条 → 提交回仓库。
+每日检测央视和卫视的公开直播地址，生成带 EPG 的 M3U 播放列表。支持同一频道多条备线，也可以订阅每台只保留首选线路的版本。
 
-## 一、部署（5 分钟）
+## 订阅
 
-1. 在 GitHub 新建仓库，例如 `tv-source`，**设为 Public**（Actions 免费、raw 地址也免 token）。
-2. 把本目录所有文件传上去（网页拖拽也行），注意 `.github/workflows/update.yml` 要保留目录结构：
-   ```
-   tv-source/
-   ├── .github/workflows/update.yml
-   ├── build.py
-   ├── sources.txt
-   ├── README.md
-   └── output/            # 构建产物，首次手动跑后会生成
-   ```
-3. 仓库 → Settings → Actions → General → Workflow permissions → 选 **Read and write permissions** → Save。
-   （不设这步，Actions 无法 commit 回仓库）
-4. 仓库 → Actions → 左侧 "Update IPTV" → **Run workflow** 手动触发一次。
-5. 跑完去 `output/` 目录看结果。
+复制下表中的链接地址，在播放器里添加远程播放列表，并开启自动刷新。GitHub Actions 每天北京时间 05:20 计划构建，完成时间以[运行记录](https://github.com/zxb7500644/tv-source/actions/workflows/update.yml)为准。可在[构建报告](output/report.md)查看本次可用频道、首选画质和各上游的读取情况。
 
-## 二、订阅地址
-
-把 `<你的用户名>/<仓库名>` 替换掉即可：
-
-| 文件 | 内容 |
+| 订阅 | 收录规则 |
 |---|---|
-| `output/cctv.m3u` | 央视全频道（CCTV-1~17、5+、4K、8K、CGTN） |
-| `output/satellite.m3u` | 卫视全频道（37 个省级卫视 + 卫视 4K） |
-| `output/4k.m3u` | 只含 4K/8K 频道 |
-| `output/all.m3u` | 全部频道 |
-| `output/report.md` | 本次构建的逐频道实测报告 |
+| [首选线路](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/best.m3u) | 每个频道一条，方便快速切台 |
+| [4K 与 8K](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/4k.m3u) | 只收录实际解码宽度至少 3840、高度至少 2160 的线路 |
+| [1080p](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/1080p.m3u) | 只收录 1920×1080 逐行视频 |
+| [央视](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/cctv.m3u) | CCTV 和 CGTN，包含可用备线 |
+| [卫视](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/satellite.m3u) | 卫视频道和可用备线 |
+| [全部线路](https://raw.githubusercontent.com/zxb7500644/tv-source/main/output/all.m3u) | 每台最多五条，包含其他分类 |
 
-**直连（境外 / 有代理）**
+无法访问 GitHub 原始文件时，可以尝试 [jsDelivr 镜像](https://cdn.jsdelivr.net/gh/zxb7500644/tv-source@main/output/all.m3u)。镜像可能延迟更新。播放器是否自动切换备线取决于播放器自身的支持。
 
-```
-https://raw.githubusercontent.com/<用户名>/<仓库名>/main/output/all.m3u
-```
+## 如何筛选
 
-**国内加速（三选一，脚本已实测可用）**
+1. 从 [sources.txt](sources.txt) 读取 M3U 和 TXT，归一化频道名，按播放地址去重。多个列表包含同一地址时只探测一次。
+2. 跟随 HLS 主清单到视频子清单。优先尝试声明分辨率最高、同分辨率下带宽最大的变体。通过 PyAV 调用 FFmpeg，从实际分片解出多帧视频和音频。支持 H.264、HEVC 等编码。
+3. 读取解码画面的尺寸、扫描方式、帧率、位深和 HDR 标记。分片总字节数乘 8 再除以时长，得到分片平均码率，包含音频和封装开销。仅下载部分内容且不知道分片总长度时，不标注码率。
+4. 按分辨率、逐行或隔行、帧率、HDR、位深、码率和探测耗时挑选。挑选备线时，同分辨率及扫描方式下优先使用不同主机。再次读取媒体清单，确认直播分片持续更新。失效或停滞的线路从候选中补位。
+5. 仅发布通过解码和直播复核的线路。连接失败、超时、无声、纯音频、点播、加密和无法验证的线路均不进入订阅。当前检测面向公网 HTTP(S) HLS，不对运营商内网组播、RTSP 或需要登录的源进行验证。
 
-```
-https://gh-proxy.com/https://raw.githubusercontent.com/<用户名>/<仓库名>/main/output/all.m3u
-https://ghfast.top/https://raw.githubusercontent.com/<用户名>/<仓库名>/main/output/all.m3u
-https://cdn.jsdelivr.net/gh/<用户名>/<仓库名>@main/output/all.m3u
-```
+频道名和实际画质可能不同。比如 CCTV-8K 频道的 2160p 转播会按 2160p 标注，1080p 转播不会出现在 4K 列表中。分辨率反映画面编码尺寸，无法据此判断节目是否由低分辨率升频。码率、耗时和可用性仅代表一次采样，观看效果会受地区、运营商和时段影响。
 
-> jsDelivr 有缓存（约 12 小时），要当天最新的用 gh-proxy 或 raw。
+## 本地构建
 
-EPG：`https://epg.112114.xyz/eps.xml`（已写进 m3u 头）
-
-## 三、它挑源的逻辑
-
-1. **白名单**：只认央视和卫视，名字归一化（`CCTV1`/`CCTV-1`/`CCTV1综合` → `CCTV-1`），其余频道全部丢弃，所以清单干净、加载快。
-2. **真分辨率**：不是看名字里写没写 4K。拉 m3u8 → 取首个 TS 分片 → 解析 H.264 SPS 的 `pic_width_in_mbs` / `frame_mbs_only_flag` 得出真实宽高（隔行 1080i 会被正确还原成 1920×1080，不会错算成 540）。
-3. **码率**：分片字节数 ÷ `#EXTINF` 时长，4K 一般在 15Mbps 以上，1080i 在 4~8Mbps。
-4. **排序**：`实测活 > 分辨率高 > 码率高 > 响应快`，每台留前 5 条，主源挂了自动切备源。
-5. **输出带标注**：`CCTV-13 [1920x1080|4.8Mbps|212ms]`，一眼看出这条源什么水平。
-
-## 四、两个必须知道的坑
-
-**1. GitHub Actions 的机器在海外。**
-国内 IPTV 单播源（`60.x`、`110.x`、`112.x` 那些）从海外探测大概率超时。所以脚本把结果分三档：
-
-- `ok`：拿到 HLS + 分辨率 → 正常排序
-- `soft`：超时 / 连接重置 → **保留但降权**，不当死源删掉，否则会误杀国内能播的好源
-- `dead`：HTTP 4xx/5xx 或返回的不是 HLS → 剔除
-
-代价是清单里可能混进少量海外探测失败但国内可用的源，播放器切一下就好。
-
-**2. 想在国内精准筛，用自建 runner。**
-仓库 Settings → Actions → Runners 加一台自己的机器（群晖、软路由、旧笔记本都行），把 workflow 的 `runs-on: ubuntu-latest` 改成 `runs-on: self-hosted`，探活的准确率会高一个档次，而且不再消耗 GitHub 额度。
-
-## 五、本地调试
+推荐 Python 3.12 或更新版本。在仓库目录中执行以下命令，建议使用独立虚拟环境。
 
 ```bash
-python build.py                       # 全量
-python build.py --per 3 --workers 100 # 每台留 3 条，100 并发
-python build.py --timeout 8           # 国内网络慢就放宽超时
+python -m pip install --only-binary=:all: -r requirements.txt
+python -m unittest -v
+python build.py --out local-output --per 5 --workers 40 --timeout 5
 ```
 
-产物在 `output/`。改 `sources.txt` 加源、改 `build.py` 里 `canon()` 调整频道归一化规则。
+`--sources` 指定上游文件，`--epg` 指定节目表地址。省略 `--out` 时写入 `output/`。本地与 GitHub 托管运行器的网络不同，结果可能有差异。直接在观看设备所在网络构建可以更准确地反映本地可用性。
 
-## 六、加频道 / 改源
+## 维护
 
-- **加频道**：编辑 `build.py` 的 `canon()`，加一条正则映射到标准名即可。
-- **加源**：往 `sources.txt` 追加地址，格式必须能解析（m3u 的 `#EXTINF` 或 txt 的 `频道名,url`）。
-- 改完 push，workflow 会自动重跑（`push` 里配了 `paths` 触发）。
-
-## 七、现实预期
-
-央视 4K 在公开源里基本不存在（实测 290 条标 CCTV-4K 的源，0 条真 4K）。这份清单能保证的是：
-**央视全频道 1920×1080（1080i）+ 卫视全频道 + 十来个卫视 4K 标识频道**，且每天自动剔死源。
-真 4K 只有运营商 IPTV 组播能给，那需要你自己抓包拿本省地址，放进 `sources.txt` 也能自动纳入构建。
+- 新增订阅时在 `sources.txt` 里每行填写一个 URL。支持带 `#EXTINF` 的 M3U 和 `频道名,地址` 格式的 TXT。频道名称映射位于 [build.py](build.py) 的 `canon()`。
+- [更新工作流](.github/workflows/update.yml)支持手动运行，代码、测试、依赖或上游配置改动推送后也会运行。先跑回归测试，再检测直播。自动构建设置了 `--min-channels 30`，若可用频道不足 30 个，构建会失败并保留上次发布的列表。
+- Fork 后请启用 Actions，允许工作流写入仓库，并将上表的用户名、仓库名改成自己的。节目单默认使用 [112114 EPG](https://epg.112114.xyz/eps.xml)。

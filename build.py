@@ -7,22 +7,25 @@
 用法:
   python build.py                 # 全量构建
   python build.py --per 5         # 每频道保留 5 条备源
-  python build.py --workers 120   # 并发数
+  python build.py --workers 40    # 并发数
   python build.py --timeout 5     # 单流超时
 """
 from __future__ import annotations
-import argparse, concurrent.futures as cf, json, os, re, ssl, sys, time
-import urllib.error, urllib.request
-from collections import defaultdict
-from urllib.parse import urljoin
+import argparse
+import concurrent.futures as cf
+from collections import Counter, defaultdict
+from http.client import HTTPException
+from pathlib import Path
+import re
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
-CTX = ssl._create_unverified_context()
-RES = re.compile(r"RESOLUTION=(\d+)x(\d+)", re.I)
+import hls
+
 ATTR = re.compile(r"([\w-]+)=\"([^\"]*)\"")
-TAIL = re.compile(r"\s*[\[(（【][^\])）】]*[\]）】]|\s*-\s*(sdr|hdr|hevc|h264|h265|2160p?|4k|8k)\b.*$", re.I)
-EXTINF_DUR = re.compile(r"#EXTINF:([\d.]+)")
+TAIL = re.compile(r"\s*[\[(（【][^\])）】]*[\]）】]|\s*-\s*(sdr|hdr|hevc|h264|h265|2160p?)\b.*$", re.I)
 MIRRORS = ("{u}", "https://gh-proxy.com/{u}", "https://gh.bravetimes.cn/{u}", "https://ghfast.top/{u}")
 
 
@@ -30,9 +33,8 @@ MIRRORS = ("{u}", "https://gh-proxy.com/{u}", "https://gh.bravetimes.cn/{u}", "h
 SAT = ["北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江", "东方", "江苏",
        "浙江", "安徽", "东南", "江西", "山东", "河南", "湖北", "湖南", "广东", "广西",
        "海南", "重庆", "四川", "贵州", "云南", "西藏", "陕西", "甘肃", "青海", "宁夏",
-       "新疆", "深圳", "三沙", "厦门", "延边", "兵团"]
-SAT_ALIAS = {"上海": "东方", "上海东方": "东方", "福建": "东南", "福建东南": "东南",
-             "中国教育": "中教", "CETV": "中教"}
+       "新疆", "深圳", "三沙", "厦门", "延边", "兵团", "大湾区"]
+SAT_ALIAS = {"上海": "东方", "福建": "东南"}
 SAT4K = ["北京", "东方", "江苏", "浙江", "湖南", "广东", "深圳", "四川", "山东", "河南", "河北"]
 
 
@@ -53,10 +55,10 @@ def canon(name):
         if "8k" in s:
             return "CCTV-8K", "央视4K"
         if "4k" in s:
-            if re.search(r"cctv1?6", s):
+            if re.search(r"cctv16", s):
                 return "CCTV-16 4K", "央视4K"
             return "CCTV-4K", "央视4K"
-        if re.search(r"cctv5\+|cctv5p|cctv5赛事", s):
+        if re.search(r"cctv5\+|cctv5p|cctv5赛事|cctv5体育赛事", s):
             return "CCTV-5+", "央视"
         m = re.search(r"cctv(\d{1,2})", s)
         if m and 1 <= int(m.group(1)) <= 17:
@@ -64,10 +66,14 @@ def canon(name):
         return None, None
 
     if "cgtn" in s:
-        if "纪录" in s or "doc" in s:
+        if "纪录" in s or "记录" in s or "doc" in s:
             return "CGTN 纪录", "央视"
+        if re.search(r"(?:西|俄|法|阿)语|spanish|french|arabic|russian", s):
+            return None, None
         return "CGTN", "央视"
 
+    for alias, std in SAT_ALIAS.items():
+        s = s.replace(alias + "卫视", std + "卫视")
     # 卫视 4K
     if "4k" in s:
         for p in SAT4K:
@@ -82,13 +88,10 @@ def canon(name):
         return None, None
 
     # 普通卫视
-    for alias, std in SAT_ALIAS.items():
-        if alias.lower() in s and std in s:
-            return std + "卫视", "卫视"
     for p in SAT:
         if p in s and "卫视" in s:
             return p + "卫视", "卫视"
-    if "中教" in s or "cetv" in s:
+    if re.search(r"(?:中国教育|中教|cetv)(?:电视台)?1(?!\d)", s):
         return "中国教育1", "卫视"
     return None, None
 
@@ -96,40 +99,24 @@ def canon(name):
 # ---------------- 抓取 ----------------
 def mirror_list(url):
     out = [m.format(u=url) for m in MIRRORS]
-    m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)", url)
+    m = re.match(r"https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(?:refs/heads/)?([^/]+)/(.+)", url)
     if m:
         out.append("https://cdn.jsdelivr.net/gh/%s/%s@%s/%s" % m.groups())
     return list(dict.fromkeys(out))
-
-
-def http_get(url, timeout=20, limit=6 << 20, referer=""):
-    req = urllib.request.Request(url, headers={
-        "User-Agent": UA, "Accept": "*/*", "Referer": referer or url,
-        "Accept-Encoding": "gzip"})
-    t0 = time.time()
-    with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-        raw = r.read(limit)
-        if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
-            import gzip
-            try:
-                raw = gzip.decompress(raw)
-            except Exception:
-                pass
-        return r.status, r.geturl(), raw, int((time.time() - t0) * 1000)
 
 
 def load_source(url, timeout=20):
     last = ""
     for cand in mirror_list(url):
         try:
-            _, _, raw, _ = http_get(cand, timeout)
-            txt = raw.decode("utf-8", "ignore")
+            _, raw = hls.fetch(cand, timeout, 8 << 20)
+            txt = raw.decode("utf-8-sig", "replace")
             if "#EXTINF" in txt or "#genre#" in txt or re.search(r",\s*(https?|rtmp|rtp)://", txt):
-                return txt, cand
-        except Exception as e:
+                return txt
+        except (OSError, ValueError, EOFError, HTTPException) as e:
             last = type(e).__name__
     print("  [skip] %s (%s)" % (url, last), file=sys.stderr)
-    return None, None
+    return None
 
 
 def parse(text, origin):
@@ -146,6 +133,8 @@ def parse(text, origin):
                 group = attrs["group-title"]
             for j in range(i + 1, min(i + 5, len(lines))):
                 nx = lines[j]
+                if nx.startswith("#EXTINF"):
+                    break
                 if nx and not nx.startswith("#"):
                     out.append({"name": name, "url": nx, "logo": attrs.get("tvg-logo", ""),
                                 "group": attrs.get("group-title", group), "src": origin})
@@ -156,187 +145,250 @@ def parse(text, origin):
             continue
         if ln.startswith("#"):
             continue
-        p = ln.split(",")
-        if len(p) >= 2 and re.match(r"^(https?|rtmp|rtp|rtsp|udp)://", p[-1].strip()):
-            out.append({"name": p[0].strip(), "url": p[-1].strip(), "logo": "",
+        name, _, address = ln.partition(",")
+        if re.match(r"^(https?|rtmp|rtp|rtsp|udp)://", address.strip()):
+            out.append({"name": name.strip(), "url": address.strip(), "logo": "",
                         "group": group, "src": origin})
     return out
 
 
-# ---------------- 分辨率探测 ----------------
-class BR:
-    def __init__(self, d):
-        self.d, self.p = d, 0
-
-    def u(self, n):
-        v = 0
-        for _ in range(n):
-            if self.p >> 3 >= len(self.d):
-                raise IndexError
-            v = (v << 1) | ((self.d[self.p >> 3] >> (7 - (self.p & 7))) & 1)
-            self.p += 1
-        return v
-
-    def ue(self):
-        z = 0
-        while self.u(1) == 0:
-            z += 1
-            if z > 32:
-                raise ValueError
-        return (1 << z) - 1 + (self.u(z) if z else 0)
-
-    def se(self):
-        k = self.ue()
-        return (k + 1) // 2 if k % 2 else -(k // 2)
-
-
-def sps_dims(nal):
-    b = BR(nal[1:])
-    profile = b.u(8)
-    b.u(8); b.u(8); b.ue()
-    chroma = 1
-    if profile in (100, 110, 122, 244, 44, 83, 86, 118, 128, 138, 139, 134, 135):
-        chroma = b.ue()
-        if chroma == 3:
-            b.u(1)
-        b.ue(); b.ue(); b.u(1)
-        if b.u(1):
-            for i in range(8 if chroma != 3 else 12):
-                if b.u(1):
-                    last = nxt = 8
-                    for _ in range(16 if i < 6 else 64):
-                        if nxt:
-                            nxt = (last + b.se() + 256) % 256
-                        last = nxt if nxt else last
-    b.ue()
-    poc = b.ue()
-    if poc == 0:
-        b.ue()
-    elif poc == 1:
-        b.u(1); b.se(); b.se()
-        for _ in range(b.ue()):
-            b.se()
-    b.ue(); b.u(1)
-    w = (b.ue() + 1) * 16
-    h = (b.ue() + 1) * 16
-    fmo = b.u(1)
-    if not fmo:
-        b.u(1)
-    b.u(1)
-    if b.u(1):
-        l, r, t, bo = b.ue(), b.ue(), b.ue(), b.ue()
-        unitx = 1 if chroma == 0 else (2 if chroma in (1, 2) else 1)
-        unity = (1 if chroma == 0 else 2) * (2 - fmo)
-        w -= (l + r) * unitx
-        h = h * (2 - fmo) - (t + bo) * unity
-    else:
-        h = h * (2 - fmo)
-    return w, h
-
-
-def find_sps(buf):
-    i = 0
-    while True:
-        i = buf.find(b"\x00\x00\x01", i)
-        if i < 0 or i + 8 >= len(buf):
-            return None
-        if (buf[i + 3] & 0x1F) == 7:
-            return buf[i + 3:i + 83]
-        i += 3
+# ---------------- 探测和复核 ----------------
+def collect(documents):
+    # 先识别频道再去重，防止同一地址被上游的无关条目抢占。
+    pool = {}
+    for text, origin in documents:
+        if not text:
+            continue
+        entries = parse(text, origin)
+        print(f"  {len(entries):6d} 条 <- {origin}", flush=True)
+        for e in entries:
+            ch, group = canon(e["name"])
+            url = e["url"].split("$", 1)[0].strip()
+            if not ch or not url.startswith(("https://", "http://")):
+                continue
+            try:
+                parts = urlsplit(url)
+                host = parts.hostname
+                if not host or parts.username is not None or re.search(r"[\x00-\x20\\|]", url):
+                    continue
+                if re.search(r"(?:[?&](?:password|username|user_id|msisdn)=|/v2/live/[^/]+/[^/]+/)", url, re.I):
+                    continue
+            except ValueError:
+                continue
+            if url in pool:
+                old = pool[url]
+                if ch.endswith("4K") and old["ch"] == ch[:-2]:
+                    old.update(ch=ch, grp=group)
+                continue
+            e.update(url=url, ch=ch, grp=group, host=host)
+            pool[url] = e
+    return list(pool.values())
 
 
 def probe(entry, timeout):
-    """返回 tier: ok / soft / dead"""
-    r = {"tier": "dead", "w": 0, "h": 0, "mbps": 0.0, "ms": 0, "kind": "", "final": ""}
-    url = entry["url"]
-    if url.startswith(("rtp://", "udp://", "rtsp://")):
-        r["tier"], r["kind"] = "soft", "组播"
-        return r
+    started = time.monotonic()
     try:
-        _, final, body, ms = http_get(url, timeout, limit=400_000)
-        r["ms"], r["final"] = ms, final
-        txt = body.decode("utf-8", "ignore")
-        if "#EXTM3U" not in txt and "#EXT-X" not in txt:
-            r["tier"] = "dead"
-            return r
-        if "#EXT-X-STREAM-INF" in txt:
-            cand = [(int(a) * int(b), int(a), int(b)) for a, b in RES.findall(txt)]
-            if cand:
-                _, w, h = max(cand)
-                r.update(tier="ok", w=w, h=h, kind="HLS")
-                return r
-            vs = [l.strip() for l in txt.splitlines() if l.strip() and not l.startswith("#")]
-            if vs:
-                v = vs[0]
-                if v.startswith("//"):
-                    v = "https:" + v
-                elif not v.lower().startswith("http"):
-                    v = urljoin(final, v)
-                _, final2, body2, _ = http_get(v, timeout, limit=400_000)
-                txt2 = body2.decode("utf-8", "ignore")
-                r["final"] = final2
-                r["kind"] = "HLS"
-                r["tier"] = "ok"
-                if "#EXTINF" in txt2:
-                    txt = txt2
-        else:
-            r["tier"], r["kind"] = "ok", "HLS"
-        seg = next((l.strip() for l in txt.splitlines() if l.strip() and not l.startswith("#")), "")
-        dur = EXTINF_DUR.search(txt)
-        if not seg or not dur:
-            return r
-        if seg.startswith("//"):
-            seg = "https:" + seg
-        elif not seg.lower().startswith("http"):
-            seg = urljoin(r["final"] or final, seg)
-        _, _, data, ms2 = http_get(seg, timeout, limit=2_500_000, referer=r["final"] or final)
-        r["ms"] = ms2
-        r["mbps"] = round(len(data) * 8 / (float(dur.group(1)) or 4.0) / 1e6, 1)
-        sps = find_sps(data)
-        if sps:
-            try:
-                w, h = sps_dims(sps)
-                if 320 <= w <= 7680 and 240 <= h <= 4320 and w > h:
-                    r.update(w=w, h=h, kind="HLS/H264")
-            except Exception:
-                pass
-        return r
-    except urllib.error.HTTPError as e:
-        r["tier"] = "dead"
-        return r
-    except Exception:
-        r["tier"] = "soft"
-        return r
+        pl = hls.playlist(entry["url"], timeout)
+        observed = time.monotonic()
+        info = hls.inspect_segment(pl, timeout)
+        ms = round((time.monotonic() - started) * 1000)
+        return dict(entry, **info, ms=ms, playlist=pl, observed=observed, tier="decoded")
+    except HTTPError as exc:
+        return {"tier": "http", "code": exc.code}
+    except (URLError, TimeoutError, ConnectionError):
+        return {"tier": "unreachable"}
+    except (OSError, ValueError, EOFError, HTTPException, OverflowError):
+        return {"tier": "invalid"}
 
 
-def rank(e):
-    """清晰度优先，同清晰度先比响应延迟，再比码率"""
-    return (0 if e["tier"] == "ok" else 1, -(e.get("h") or 0),
-            e.get("ms") or 99999, -(e.get("mbps") or 0))
+def probe_all(pool, workers, timeout):
+    # 同一入口最多四路并发。若整个入口都无法建立连接，不对数百个频道重复等待。
+    hosts = defaultdict(list)
+    for e in pool:
+        hosts[e["host"]].append(e)
+
+    def probe_batch(batch):
+        results = []
+        failures = 0
+        for entry in batch:
+            if failures >= 4:
+                results.append({"tier": "skipped"})
+                continue
+            result = probe(entry, timeout)
+            results.append(result)
+            if result["tier"] == "unreachable":
+                failures += 1
+            else:
+                failures = 0
+        return results
+
+    batches = []
+    for entries in sorted(hosts.values(), key=len, reverse=True):
+        entries.sort(key=lambda e: "4K" not in e["ch"] and "8K" not in e["ch"])
+        batches.extend(entries[i::4] for i in range(min(4, len(entries))))
+    decoded, counts = [], Counter()
+    with cf.ThreadPoolExecutor(max_workers=workers) as executor:
+        tasks = [executor.submit(probe_batch, batch) for batch in batches]
+        for future in cf.as_completed(tasks):
+            before = counts.total()
+            for r in future.result():
+                counts[r["tier"]] += 1
+                if r["tier"] == "decoded":
+                    decoded.append(r)
+            if counts.total() // 200 != before // 200 or counts.total() == len(pool):
+                print(f"  {counts.total()}/{len(pool)}，解出音视频 {len(decoded)}", flush=True)
+    print("  探测结果", dict(counts), flush=True)
+    return decoded, counts
+
+
+def confirm_live(entry, timeout):
+    previous = entry["playlist"]
+    wait_until = entry["observed"] + previous.interval + 1
+    time.sleep(max(0, wait_until - time.monotonic()))
+    try:
+        # 优先复查实际媒体清单，避免跳转至另一个节点导致序号跳变。
+        current = hls.playlist(previous.url, timeout)
+        if hls.advanced(previous, current):
+            return dict(entry, tier="ok")
+    except (OSError, ValueError, HTTPException, EOFError, OverflowError):
+        pass
+    return None
+
+
+def is_uhd(e):
+    return e["w"] >= 3840 and e["h"] >= 2160
+
+
+def classify(entry):
+    e = entry.copy()
+    if e["ch"].endswith(("卫视", "卫视4K")):
+        base = e["ch"].removesuffix("4K")
+        e["ch"] = base + "4K" if is_uhd(e) else base
+    if e["grp"] != "付费":
+        family = e["grp"].removesuffix("4K")
+        e["grp"] = family + "4K" if is_uhd(e) else family
+    return e
+
+
+def rank(e, used_hosts=()):
+    """在已解码的线路中优先考虑画质，耗时只用于同档比较。"""
+    return (-e["h"], -e["w"], e["scan"] != "p", e["host"] in used_hosts, -e["fps"],
+            not e["hdr"], -e["depth"], -e["mbps"], e["ms"], e["url"])
 
 
 def label(e):
-    bits = []
-    if e.get("h"):
-        bits.append("%dx%d" % (e["w"], e["h"]))
-    if e.get("mbps"):
-        bits.append("%.1fMbps" % e["mbps"])
-    if e.get("ms"):
-        bits.append("%dms" % e["ms"])
-    return " [" + "|".join(bits) + "]" if bits else ""
+    bits = [f'{e["w"]}x{e["h"]}{e["scan"]}', e["codec"].upper()]
+    if e["fps"]:
+        bits.append(f'{e["fps"]:g}fps')
+    if e["depth"] > 8:
+        bits.append(f'{e["depth"]}bit')
+    if e["hdr"]:
+        bits.append(e["hdr"])
+    if e["mbps"]:
+        bits.append(f'{e["mbps"]:g}Mbps')
+    bits.append(f'{e["ms"]}ms')
+    return " [" + "|".join(bits) + "]"
+
+
+def select_live(decoded, per, workers, timeout):
+    candidates = defaultdict(list)
+    for entry in decoded:
+        e = classify(entry)
+        candidates[e["ch"]].append(e)
+
+    # 先复核每台的高画质候选。未通过时继续从同频道候选里补位。
+    picked = defaultdict(list)
+    checked = 0
+    with cf.ThreadPoolExecutor(max_workers=min(workers, 24)) as executor:
+        while True:
+            batch = []
+            for ch, entries in candidates.items():
+                slots = per - len(picked[ch])
+                hosts = {item["host"] for item in picked[ch]}
+                for _ in range(min(slots, len(entries))):
+                    # 同分辨率、同扫描方式下，优先从不同服务器补充备线。
+                    candidate = min(entries, key=lambda item: rank(item, hosts))
+                    entries.remove(candidate)
+                    hosts.add(candidate["host"])
+                    batch.append(candidate)
+            if not batch:
+                break
+            checked += len(batch)
+            for e in executor.map(lambda item: confirm_live(item, timeout), batch):
+                if e:
+                    picked[e["ch"]].append(e)
+    return {ch: sorted(entries, key=rank) for ch, entries in picked.items() if entries}, checked
+
+
+CCTV_ORDER = [f"CCTV-{i}" for i in range(1, 18)]
+CCTV_ORDER.insert(5, "CCTV-5+")
+CCTV_ORDER.extend(["CCTV-4K", "CCTV-8K", "CCTV-16 4K", "CGTN", "CGTN 纪录"])
+ORDER = {ch: index for index, ch in enumerate(CCTV_ORDER)}
 
 
 def emit(path, items, epg):
-    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write('#EXTM3U x-tvg-url="%s"\n' % epg)
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(f'#EXTM3U x-tvg-url="{epg}"\n')
         for e in items:
-            tags = 'tvg-name="%s"' % e["ch"].replace('"', "")
-            if e.get("logo"):
-                tags += ' tvg-logo="%s"' % e["logo"]
-            tags += ' group-title="%s"' % e["grp"]
-            f.write("#EXTINF:-1 %s,%s%s\n%s\n" % (tags, e["ch"], label(e), e["url"]))
-    print("  -> %s (%d 条)" % (path, len(items)))
+            tags = f'tvg-name="{e["ch"]}"'
+            if e["logo"].startswith(("http://", "https://")) and '"' not in e["logo"]:
+                tags += f' tvg-logo="{e["logo"]}"'
+            tags += f' group-title="{e["grp"]}"'
+            f.write(f'#EXTINF:-1 {tags},{e["ch"]}{label(e)}\n{e["url"]}\n')
+    print(f"  -> {path} ({len(items)} 条)")
+
+
+def report(path, picked, counts, checked, feeds):
+    total = sum(map(len, picked.values()))
+    missing = [ch for ch in CCTV_ORDER + [p + "卫视" for p in SAT] if ch not in picked]
+    with path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("# 构建报告\n\n")
+        f.write(time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()))
+        f.write(f" ｜ 上游 {sum(bool(doc) for doc, _ in feeds)}/{len(feeds)}")
+        f.write(f" ｜ 去重候选 {counts.total()} ｜ 解出音视频 {counts['decoded']}")
+        f.write(f" ｜ 复核 {checked} ｜ 保留 {total} 条 ｜ 频道 {len(picked)} 个\n\n")
+        f.write("## 超高清实测\n\n")
+        uhd = [e for entries in picked.values() for e in entries if is_uhd(e)]
+        if not uhd:
+            f.write("本轮未找到通过解码及直播复核的 2160p 或以上线路。\n\n")
+        for e in uhd:
+            f.write(f'- {e["ch"]}{label(e)}\n')
+        f.write("\n## 各频道首选线路\n\n")
+        f.write("以下各列来自同一条首选线路。耗时包含清单读取、分片采样和解码，码率按整段长度估算。"
+                "检测结果只代表本次构建网络，不保证各地区都能播放。\n\n")
+        f.write("| 频道 | 分组 | 保留源 | 分辨率 | 编码 | 帧率 | 分片码率 | 耗时 |\n")
+        f.write("|---|---|---:|---|---|---:|---:|---:|\n")
+        for ch, entries in picked.items():
+            e = entries[0]
+            bitrate = f'{e["mbps"]:g} Mbps' if e["mbps"] else "—"
+            fps = f'{e["fps"]:g}' if e["fps"] else "—"
+            f.write(f'| {ch} | {e["grp"]} | {len(entries)} | {e["w"]}x{e["h"]}{e["scan"]} | '
+                    f'{e["codec"].upper()} {e["hdr"]} | {fps} | {bitrate} | {e["ms"]}ms |\n')
+        f.write("\n本轮缺少的常规频道：" + ("、".join(missing) or "无") + "\n")
+        f.write(f"\n连接异常 {counts['unreachable']} 条，HTTP 错误 {counts['http']} 条，"
+                f"清单或音视频无效 {counts['invalid']} 条，连续失败跳过 {counts['skipped']} 条。"
+                f"复核未通过 {checked - total} 条。\n")
+        f.write("\n## 订阅读取情况\n\n")
+        for doc, url in feeds:
+            f.write(f"- {'成功' if doc else '失败'} · {url}\n")
+
+
+def publish(args, picked, counts, checked, feeds):
+    ordered = {ch: picked[ch] for ch in sorted(picked, key=lambda ch: (ORDER.get(ch, 99), ch))}
+    all_items = [e for entries in ordered.values() for e in entries]
+    lists = {
+        "cctv": [e for e in all_items if e["grp"].startswith("央视")],
+        "satellite": [e for e in all_items if e["grp"].startswith("卫视")],
+        "4k": [e for e in all_items if is_uhd(e)],
+        "1080p": [e for e in all_items if (e["w"], e["h"], e["scan"]) == (1920, 1080, "p")],
+        "best": [entries[0] for entries in ordered.values()],
+        "all": all_items,
+    }
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, items in lists.items():
+        emit(out / (name + ".m3u"), items, args.epg)
+    report(out / "report.md", ordered, counts, checked, feeds)
 
 
 def main():
@@ -344,82 +396,30 @@ def main():
     ap.add_argument("--sources", default="sources.txt")
     ap.add_argument("--out", default="output")
     ap.add_argument("--per", type=int, default=5)
-    ap.add_argument("--workers", type=int, default=120)
-    ap.add_argument("--timeout", type=int, default=5)
+    ap.add_argument("--workers", type=int, default=40)
+    ap.add_argument("--timeout", type=float, default=5)
+    ap.add_argument("--min-channels", type=int, default=1)
     ap.add_argument("--epg", default="https://epg.112114.xyz/eps.xml")
-    a = ap.parse_args()
-
-    urls = [l.strip() for l in open(a.sources, encoding="utf-8")
-            if l.strip() and not l.startswith("#")]
-    t0 = time.time()
-    print("[1/4] 拉取 %d 个上游 …" % len(urls))
-    raw = []
-    with cf.ThreadPoolExecutor(max_workers=8) as p:
-        for txt, origin in p.map(lambda u: load_source(u, 25), urls):
-            if txt:
-                got = parse(txt, origin)
-                raw.extend(got)
-                print("  %6d 条 <- %s" % (len(got), origin[:80]))
-
-    seen, pool = set(), []
-    for e in raw:
-        if e["url"] in seen:
-            continue
-        seen.add(e["url"])
-        ch, grp = canon(e["name"])
-        if ch:
-            e["ch"], e["grp"] = ch, grp
-            pool.append(e)
-    print("  白名单命中 %d 条（去重 %d）" % (len(pool), len(seen)))
-
-    print("[2/4] 探测 %d 条（并发 %d，超时 %ds）…" % (len(pool), a.workers, a.timeout))
-    done, ok = 0, 0
-    with cf.ThreadPoolExecutor(max_workers=a.workers) as p:
-        for e, r in zip(pool, p.map(lambda x: probe(x, a.timeout), pool)):
-            e.update(r)
-            done += 1
-            if r["tier"] == "ok":
-                ok += 1
-            if done % 200 == 0:
-                print("  %d/%d  ok=%d" % (done, len(pool), ok), flush=True)
-
-    print("[3/4] 归并排序 …")
-    bych = defaultdict(list)
-    for e in pool:
-        if e["tier"] != "dead":
-            bych[e["ch"]].append(e)
-    picked = {}
-    for ch in bych:
-        picked[ch] = sorted(bych[ch], key=rank)[:a.per]
-    order = {k: i for i, k in enumerate(
-        ["CCTV-" + str(i) for i in range(1, 18)] + ["CCTV-5+", "CCTV-4K", "CCTV-8K", "CCTV-16 4K", "CGTN", "CGTN 纪录"])}
-    allp = sorted([e for v in picked.values() for e in v],
-                  key=lambda e: (0 if e["grp"].startswith("央视") else 1, order.get(e["ch"], 99), e["ch"], rank(e)))
-    cctv = [e for e in allp if e["grp"].startswith("央视")]
-    sat = [e for e in allp if e["grp"] in ("卫视", "卫视4K")]
-    fourk = [e for e in allp if e["grp"] in ("央视4K", "卫视4K") or (e.get("h") or 0) >= 2160]
-
-    print("[4/4] 生成 …")
-    emit(os.path.join(a.out, "cctv.m3u"), cctv, a.epg)
-    emit(os.path.join(a.out, "satellite.m3u"), sat, a.epg)
-    emit(os.path.join(a.out, "4k.m3u"), fourk, a.epg)
-    emit(os.path.join(a.out, "all.m3u"), allp, a.epg)
-
-    with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as f:
-        f.write("# 构建报告\n\n时间：%s ｜ 探测 %d 条 ｜ 活 %d 条 ｜ 频道 %d 个\n\n"
-                % (time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), len(pool), ok, len(picked)))
-        f.write("| 频道 | 分组 | 保留源 | 最高分辨率 | 最高码率 | 最快 |\n|---|---|---|---|---|---|\n")
-        for ch in sorted(picked, key=lambda c: (0 if picked[c][0]["grp"].startswith("央视") else 1,
-                                                order.get(c, 99), c)):
-            v = picked[ch]
-            top = sorted(v, key=rank)[0]
-            dim = "%dx%d" % (top["w"], top["h"]) if top.get("h") else "—"
-            f.write("| %s | %s | %d | %s | %.1f Mbps | %dms |\n"
-                    % (ch, top["grp"], len(v), dim, max(x["mbps"] for x in v), min(x["ms"] or 99999 for x in v)))
-
-    missing = [c for c in list(order) + [p + "卫视" for p in SAT] if c not in picked]
-    print("\n完成 %.0fs ｜ 活源 %d ｜ 频道 %d" % (time.time() - t0, ok, len(picked)))
-    print("缺源频道: " + ("、".join(missing[:30]) if missing else "无"))
+    args = ap.parse_args()
+    if min(args.per, args.workers, args.timeout, args.min_channels) <= 0:
+        ap.error("数量、并发数和超时必须为正数")
+    lines = Path(args.sources).read_text(encoding="utf-8-sig").splitlines()
+    urls = list(dict.fromkeys(u.strip() for u in lines if u.strip() and not u.lstrip().startswith("#")))
+    start = time.monotonic()
+    print(f"[1/4] 读取 {len(urls)} 个上游", flush=True)
+    with cf.ThreadPoolExecutor(max_workers=8) as executor:
+        feeds = list(zip(executor.map(load_source, urls), urls))
+    pool = collect(feeds)
+    print(f"[2/4] 分片解码 {len(pool)} 条候选", flush=True)
+    decoded, counts = probe_all(pool, args.workers, args.timeout)
+    print("[3/4] 复核直播分片，按画质补位", flush=True)
+    picked, checked = select_live(decoded, args.per, args.workers, args.timeout)
+    if len(picked) < args.min_channels:
+        print(f"仅 {len(picked)} 个频道通过检测，保留原有输出。", file=sys.stderr)
+        return 1
+    print("[4/4] 生成订阅和报告", flush=True)
+    publish(args, picked, counts, checked, feeds)
+    print(f"完成 {time.monotonic() - start:.0f}s ｜ 频道 {len(picked)}")
     return 0
 
 
