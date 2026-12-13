@@ -246,10 +246,14 @@ def confirm_live(entry, timeout):
     wait_until = entry["observed"] + previous.interval + 1
     time.sleep(max(0, wait_until - time.monotonic()))
     try:
-        # 优先复查实际媒体清单，避免跳转至另一个节点导致序号跳变。
-        current = hls.playlist(previous.url, timeout)
-        if hls.advanced(previous, current):
-            return dict(entry, tier="ok")
+        # 从发布给播放器的原始入口重走跳转。旧的子清单可用时，入口仍可能已失效。
+        current = hls.playlist(entry["url"], timeout)
+        if not hls.advanced(previous, current) or current.segment == previous.segment:
+            return None
+        info = hls.inspect_segment(current, timeout, verify_uhd=is_uhd(entry))
+        if any(info[k] != entry[k] for k in ("w", "h", "scan")):
+            return None
+        return dict(entry, **info, tier="ok")
     except (OSError, ValueError, HTTPException, EOFError, OverflowError):
         pass
     return None
@@ -272,7 +276,8 @@ def classify(entry):
 
 def rank(e, used_hosts=()):
     """在已解码的线路中优先考虑画质，耗时只用于同档比较。"""
-    return (-e["h"], -e["w"], e["scan"] != "p", e["host"] in used_hosts, -e["fps"],
+    return (-e["h"], -e["w"], e["scan"] != "p", e.get("slow", False),
+            e["host"] in used_hosts, -e["fps"],
             not e["hdr"], -e["depth"], -e["mbps"], e["ms"], e["url"])
 
 
@@ -287,6 +292,8 @@ def label(e):
     if e["mbps"]:
         bits.append(f'{e["mbps"]:g}Mbps')
     bits.append(f'{e["ms"]}ms')
+    if e.get("slow"):
+        bits.append("缓冲风险")
     return " [" + "|".join(bits) + "]"
 
 
@@ -349,6 +356,8 @@ def report(path, picked, counts, checked, feeds):
         f.write(f" ｜ 复核 {checked} ｜ 保留 {total} 条 ｜ 频道 {len(picked)} 个\n\n")
         f.write("## 超高清实测\n\n")
         uhd = [e for entries in picked.values() for e in entries if is_uhd(e)]
+        if any(e.get("slow") for e in uhd):
+            f.write("标有“缓冲风险”的线路在本次构建网络中分片采样下载速率低于分片码率，其他地区可能不同。\n\n")
         if not uhd:
             f.write("本轮未找到通过解码及直播复核的 2160p 或以上线路。\n\n")
         for e in uhd:

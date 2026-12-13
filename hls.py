@@ -189,7 +189,7 @@ def segment_bitrate(total, duration):
     return round(total * 8 / duration / 1_000_000, 2)
 
 
-def inspect_segment(pl, timeout):
+def inspect_segment(pl, timeout, *, verify_uhd=False):
     init = fetch(pl.init, timeout, 1024 * 1024, pl.url)[1] if pl.init else b""
     start = time.monotonic()
     deadline = start + max(8, timeout * 2)
@@ -199,9 +199,13 @@ def inspect_segment(pl, timeout):
         if total > 8 * 1024**2:
             deadline = start + max(20, timeout * 3)
         sample = bytearray()
-        # 普通流通常只需数百 KB。高码率 HEVC 遇到非关键帧时再扩展采样。
-        for limit in (384 * 1024, 1536 * 1024, 5 * 1024**2, 14 * 1024**2):
+        # 复核超高清线路时扩大采样，减少短连接建立耗时对速率估算的影响。
+        limits = (384 * 1024, 1536 * 1024, 5 * 1024**2, 14 * 1024**2)
+        download_time = 0.0
+        for limit in (limits[2:] if verify_uhd else limits):
+            reading = time.monotonic()
             part = read_limited(response, limit - len(sample), deadline)
+            download_time += time.monotonic() - reading
             sample.extend(part)
             complete = len(sample) == total or len(sample) < limit
             if complete and not total and response.status == 200:
@@ -214,6 +218,9 @@ def inspect_segment(pl, timeout):
                 info = None
             if info:
                 info["mbps"] = segment_bitrate(total, pl.duration)
+                if verify_uhd and total:
+                    # 只比较响应体的传输耗时与这部分数据对应的播放时长。
+                    info["slow"] = download_time > pl.duration * len(sample) / total
                 return info
             if complete:
                 break

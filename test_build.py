@@ -78,6 +78,22 @@ class HlsTest(unittest.TestCase):
             self.assertEqual(hls.inspect_segment(pl, 2)["mbps"], 38.4)
         self.assertEqual(hls.segment_bitrate(0, 5), 0)
 
+    def test_uhd_transfer_risk(self):
+        pl = hls.Playlist("playlist", "segment", 2, "", 1, 2)
+        for seconds, slow in [(1, False), (3, True)]:
+            sample = io.BytesIO(bytes(500000))
+            sample.status = 200
+            sample.headers = {"Content-Length": "500000"}
+            with patch("hls.open_url", return_value=sample), \
+                 patch("hls.decode", return_value={"h": 2160}), \
+                 patch("hls.time.monotonic", return_value=0) as clock:
+                def read(*args):
+                    clock.return_value = seconds
+                    return sample.read()
+                with patch("hls.read_limited", side_effect=read):
+                    info = hls.inspect_segment(pl, 2, verify_uhd=True)
+            self.assertEqual(info["slow"], slow)
+
     def test_reject_internal_destinations(self):
         for url in ["file:///etc/hosts", "http://127.0.0.1/", "http://[::1]/", "http://192.168.1.1"]:
             with self.assertRaises(hls.InvalidStream):
@@ -85,6 +101,19 @@ class HlsTest(unittest.TestCase):
 
 
 class BuildTest(unittest.TestCase):
+    def test_recheck_reopens_original_and_decodes_new_segment(self):
+        first = hls.Playlist("redirect", "old.ts", 2, "old.ts", 10, 2)
+        second = hls.Playlist("redirect", "new.ts", 2, "new.ts", 11, 2)
+        info = dict(w=3840, h=2160, scan="p")
+        entry = dict(url="published", playlist=first, observed=-5, **info)
+        with patch("hls.playlist", return_value=second) as reopen, \
+             patch("hls.inspect_segment", side_effect=[TimeoutError(), dict(info, h=1080), info]) as decode:
+            self.assertIsNone(build.confirm_live(entry, 5))
+            reopen.assert_called_once_with("published", 5)
+            decode.assert_called_once_with(second, 5, verify_uhd=True)
+            self.assertIsNone(build.confirm_live(entry, 5))
+            self.assertEqual(build.confirm_live(entry, 5)["tier"], "ok")
+
     def test_empty_run_preserves_published_files(self):
         with tempfile.TemporaryDirectory() as folder:
             sources = Path(folder) / "sources.txt"
