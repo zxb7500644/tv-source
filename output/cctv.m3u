@@ -1,213 +1,215 @@
 #EXTM3U x-tvg-url="https://epg.112114.xyz/eps.xml"
-#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|9.26Mbps|2964ms]
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV1.png" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|9.22Mbps|4007ms]
 http://122.136.195.178:8085/hls/1/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|HEVC|25fps|4.16Mbps|242ms]
+#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|HEVC|25fps|4.21Mbps|316ms]
 https://cdn6.cc.cd/163189/cctv1
-#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV1.png" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|3.32Mbps|4668ms]
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV1.png" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|3.28Mbps|6656ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-1-HQ/G_CCTV-1-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|3.22Mbps|348ms]
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv1hd
-#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|1.28Mbps|3272ms]
+#EXTINF:-1 tvg-name="CCTV-1" group-title="央视",CCTV-1 [1920x1080p|H264|25fps|1.28Mbps|3764ms]
 https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8
-#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080p|H264|25fps|3.49Mbps|1425ms]
-http://110.42.52.180:6688/live/live.php?token=D4Ny3ZeP&id=cctv2
-#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV2.png" group-title="央视",CCTV-2 [1920x1080p|H264|25fps|3.03Mbps|4735ms]
+#EXTINF:-1 tvg-name="CCTV-1" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV1.png" group-title="央视",CCTV-1 [1920x1080i|H264|25fps|9.05Mbps|3686ms]
+http://120.40.39.246:352/newlive/live/hls/1/live.m3u8
+#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080p|H264|25fps|9.37Mbps|7176ms]
+http://122.136.195.178:8085/hls/2/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080p|H264|25fps|3.6Mbps|2878ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV2.png" group-title="央视",CCTV-2 [1920x1080i|H264|25fps|10.69Mbps|3669ms]
+#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080p|H264|25fps|3.38Mbps|579ms]
+http://go.kdsvip.top/ysp/cctv2
+#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV2.png" group-title="央视",CCTV-2 [1920x1080i|H264|25fps|10.7Mbps|2803ms]
 http://112.46.85.60:8009/hls/502/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080i|H264|25fps|8.8Mbps|2382ms]
+#EXTINF:-1 tvg-name="CCTV-2" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV2.png" group-title="央视",CCTV-2 [1920x1080i|H264|25fps|8.8Mbps|2207ms]
 http://113.90.154.189:9901/tsfile/live/0002_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV-2" group-title="央视",CCTV-2 [1920x1080i|H264|25fps|8.3Mbps|1987ms]
-http://222.223.41.27:8888/hls/2/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV3.png" group-title="央视",CCTV-3 [1920x1080p|H264|25fps|3.32Mbps|3614ms]
+#EXTINF:-1 tvg-name="CCTV-3" group-title="央视",CCTV-3 [1920x1080p|H264|25fps|3.34Mbps|2704ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-3" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV3.png" group-title="央视",CCTV-3 [1920x1080p|H264|25fps|3.32Mbps|4463ms]
+#EXTINF:-1 tvg-name="CCTV-3" group-title="央视",CCTV-3 [1920x1080p|H264|25fps|3.34Mbps|2857ms]
 https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-3" group-title="央视",CCTV-3 [1920x1080i|H264|25fps|8.12Mbps|2081ms]
+#EXTINF:-1 tvg-name="CCTV-3" group-title="央视",CCTV-3 [1920x1080i|H264|25fps|8.17Mbps|3591ms]
 http://222.223.41.27:8888/hls/3/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|50fps|6.37Mbps|1664ms]
+#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|50fps|6.34Mbps|1307ms]
 http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/5CM5SY98BF24PL/32243/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|30fps|3.29Mbps|656ms]
+#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|30fps|3.28Mbps|901ms]
 https://h5cul1yar48um3t.wcetv.com/hls/cctv4.m3u8
-#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.46Mbps|1139ms]
+#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.47Mbps|1363ms]
 http://8.138.7.223/tv/cctvnews.php?id=cctv4
-#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.41Mbps|193ms]
+#EXTINF:-1 tvg-name="CCTV-4" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.42Mbps|441ms]
 http://69.30.245.50/live/cctv4.m3u8
-#EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV4.png" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.29Mbps|4281ms]
+#EXTINF:-1 tvg-name="CCTV-4" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV4.png" group-title="央视",CCTV-4 [1920x1080p|H264|25fps|3.32Mbps|5140ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-4-HQ/G_CCTV-4-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-5" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|8.96Mbps|2893ms]
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|9.54Mbps|5336ms]
 http://122.136.195.178:8085/hls/5/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV5.png" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|7.96Mbps|2125ms]
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV5.png" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|8.01Mbps|2375ms]
 http://121.57.88.206:898/hls/5/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-5" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|4.43Mbps|3934ms]
-http://219.147.245.238:25480/newlive/live/hls/5/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-5" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|3.32Mbps|2602ms]
+#EXTINF:-1 tvg-name="CCTV-5" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|7.95Mbps|2747ms]
+http://36.110.54.118:866/hls/5/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5 [1920x1080p|H264|25fps|3.32Mbps|5127ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5-HQ/G_CCTV-5-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-5" group-title="央视",CCTV-5 [1920x1080i|H264|25fps|8.8Mbps|8035ms]
-http://113.90.154.189:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1920x1080p|H264|25fps|13.33Mbps|6059ms]
-http://223.112.114.228:50080/newlive/live/hls/180/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1920x1080p|H264|25fps|4.48Mbps|4118ms]
-http://219.147.245.238:25480/newlive/live/hls/6/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1920x1080p|H264|25fps|3.32Mbps|2809ms]
+#EXTINF:-1 tvg-name="CCTV-5" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5 [1920x1080i|H264|25fps|8.69Mbps|3011ms]
+http://101.66.194.149:9901/tsfile/live/0005_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1920x1080p|H264|25fps|3.32Mbps|5184ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-5PLUS/G_CCTV-5PLUS.m3u8
-#EXTINF:-1 tvg-name="CCTV-5+" group-title="央视",CCTV-5+ [1920x1080i|H264|25fps|10.49Mbps|2910ms]
-http://120.211.62.180:8000/hls/18/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-5+" group-title="央视",CCTV-5+ [1920x1080i|H264|25fps|7.99Mbps|2175ms]
+#EXTINF:-1 tvg-name="CCTV-5+" group-title="央视",CCTV-5+ [1920x1080i|H264|25fps|10.01Mbps|2516ms]
+http://120.76.248.139/live/bfgd/4200000246.m3u8
+#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1920x1080i|H264|25fps|8.01Mbps|2835ms]
 http://121.57.88.206:898/hls/18/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080p|H264|25fps|3.3Mbps|3456ms]
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080p|H264|25fps|3.3Mbps|4422ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080p|H264|25fps|2.81Mbps|327ms]
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv6hd
-#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|10.54Mbps|2102ms]
-http://27.129.145.110:4433/hls/6/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|7.97Mbps|5669ms]
-http://222.223.41.27:8888/hls/6/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV7.png" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|10.48Mbps|3205ms]
+#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1280x720p|H264|30fps|0.63Mbps|1450ms]
+http://173.208.234.146/live/cctv5p.m3u8
+#EXTINF:-1 tvg-name="CCTV-5+" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV5.png" group-title="央视",CCTV-5+ [1280x720p|H264|30fps|0.37Mbps|1389ms]
+http://107.150.60.122/live/cctv5p.m3u8
+#EXTINF:-1 tvg-name="CCTV-6" group-title="央视",CCTV-6 [1920x1080p|H264|25fps|3.32Mbps|3232ms]
+http://45.192.97.170:8880/play/265872.m3u8
+#EXTINF:-1 tvg-name="CCTV-6" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|10.28Mbps|9518ms]
+http://183.11.239.36:808/hls/94/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|9.11Mbps|2024ms]
+http://101.66.199.59:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-6" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV6.png" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|9.11Mbps|2040ms]
+http://101.66.198.56:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-6" group-title="央视",CCTV-6 [1920x1080i|H264|25fps|8.8Mbps|2830ms]
+http://113.90.154.189:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|10.25Mbps|3217ms]
 http://122.136.195.178:8085/hls/7/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV7.png" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|3.56Mbps|3716ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|3.48Mbps|210ms]
-http://173.208.212.130:8181/720p/cctv7.m3u8
-#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|3.08Mbps|222ms]
-http://107.150.60.122/live/cctv7hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV7.png" group-title="央视",CCTV-7 [1920x1080i|H264|25fps|11.01Mbps|4052ms]
-http://112.46.85.60:8009/hls/504/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|12.83Mbps|3165ms]
+#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|3.55Mbps|442ms]
+http://69.30.245.50/live/cctv7.m3u8
+#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080p|H264|25fps|3.32Mbps|2385ms]
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-7" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV7.png" group-title="央视",CCTV-7 [1920x1080i|H264|25fps|8.8Mbps|2742ms]
+http://113.90.154.189:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="CCTV-7" group-title="央视",CCTV-7 [1920x1080i|H264|25fps|8.8Mbps|3337ms]
+http://218.104.239.114:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|12.89Mbps|8460ms]
 http://112.46.85.60:8009/hls/8/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|7.97Mbps|2053ms]
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|9.19Mbps|4004ms]
+http://122.136.195.178:8085/hls/8/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-8" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|8.96Mbps|3453ms]
+http://218.104.239.114:9901/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|8.05Mbps|2368ms]
 http://121.57.88.206:898/hls/8/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-8" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|4.42Mbps|3535ms]
+#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|4.36Mbps|4389ms]
 http://219.147.245.238:25480/newlive/live/hls/9/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-8" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV8.png" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|4.28Mbps|343ms]
-http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv8k
-#EXTINF:-1 tvg-name="CCTV-8" group-title="央视",CCTV-8 [1920x1080p|H264|25fps|3.32Mbps|2456ms]
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|9.27Mbps|3168ms]
+#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV9.png" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|9.27Mbps|5658ms]
 http://122.136.195.178:8085/hls/9/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|4.38Mbps|2532ms]
+#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|4.38Mbps|6007ms]
+http://219.147.245.238:25480/newlive/live/hls/10/live.m3u8
+#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|4.36Mbps|3191ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-9-HQ/G_CCTV-9-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV9.png" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|3.53Mbps|297ms]
+#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV9.png" group-title="央视",CCTV-9 [1920x1080p|H264|25fps|2.98Mbps|515ms]
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
-#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080i|H264|25fps|8.13Mbps|2817ms]
+#EXTINF:-1 tvg-name="CCTV-9" group-title="央视",CCTV-9 [1920x1080i|H264|25fps|8.23Mbps|2328ms]
 http://222.223.41.27:8888/hls/9/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-9" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV9.png" group-title="央视",CCTV-9 [1920x1080i|H264|25fps|8Mbps|2377ms]
-http://124.90.45.52:9901/tsfile/live/1003_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|9.23Mbps|5668ms]
-http://122.136.195.178:8085/hls/10/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV10.png" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|4.42Mbps|3975ms]
-http://219.147.245.238:25480/newlive/live/hls/11/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|3.37Mbps|268ms]
-http://204.12.221.218:8181/3m1080p/cctv10.m3u8
-#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV10.png" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|3.31Mbps|2890ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080i|H264|25fps|8.22Mbps|7505ms]
+#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|3.51Mbps|438ms]
+http://69.30.245.50/live/cctv10.m3u8
+#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|3.51Mbps|447ms]
+http://192.151.150.154/live/cctv10hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV10.png" group-title="央视",CCTV-10 [1920x1080p|H264|25fps|3.32Mbps|3740ms]
+http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-10" group-title="央视",CCTV-10 [1920x1080i|H264|25fps|8.22Mbps|2377ms]
 http://222.223.41.27:8888/hls/10/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV11.png" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|4.38Mbps|2845ms]
+#EXTINF:-1 tvg-name="CCTV-10" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV10.png" group-title="央视",CCTV-10 [1920x1080i|H264|25fps|7.98Mbps|3333ms]
+http://101.66.194.149:9901/tsfile/live/0010_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|4.36Mbps|2483ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-11-HQ/G_CCTV-11-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|3.62Mbps|261ms]
+#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|3.64Mbps|516ms]
+http://173.208.212.130:8181/1080p/cctv11.m3u8
+#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|3.53Mbps|461ms]
 http://192.151.150.154/live/cctv11hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080p|H264|25fps|3.5Mbps|221ms]
-http://204.12.221.218:8181/3m1080p/cctv11.m3u8
-#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080i|H264|25fps|8.22Mbps|2592ms]
+#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080i|H264|25fps|8.22Mbps|2282ms]
 http://222.223.41.27:8888/hls/11/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-11" group-title="央视",CCTV-11 [1920x1080i|H264|25fps|7.95Mbps|2050ms]
+#EXTINF:-1 tvg-name="CCTV-11" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV11.png" group-title="央视",CCTV-11 [1920x1080i|H264|25fps|7.96Mbps|2539ms]
 http://121.57.88.206:898/hls/11/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|9.36Mbps|2771ms]
+#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV12.png" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|9.2Mbps|3847ms]
 http://122.136.195.178:8085/hls/12/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|4.47Mbps|3676ms]
+#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV12.png" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|4.46Mbps|5410ms]
 http://219.147.245.238:25480/newlive/live/hls/13/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV12.png" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|4.33Mbps|3082ms]
-http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|3.56Mbps|296ms]
-http://192.151.150.154/live/cctv12hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|3.39Mbps|3796ms]
+#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|4.36Mbps|2788ms]
+https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-12-HQ/G_CCTV-12-HQ.m3u8
+#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|3.46Mbps|2042ms]
 http://110.42.52.180:6688/live/live.php?token=D4Ny3ZeP&id=cctv12
-#EXTINF:-1 tvg-name="CCTV-13" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|5.59Mbps|2272ms]
+#EXTINF:-1 tvg-name="CCTV-12" group-title="央视",CCTV-12 [1920x1080p|H264|25fps|3.45Mbps|508ms]
+http://192.151.150.154/live/cctv12hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV13.png" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|5.59Mbps|4661ms]
 https://event.pull.hebtv.com/jishi/cp1.m3u8
-#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV13.png" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|4.44Mbps|3413ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-13" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|4.36Mbps|2192ms]
+#EXTINF:-1 tvg-name="CCTV-13" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|4.35Mbps|2892ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV13.png" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|2.81Mbps|407ms]
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV13.png" group-title="央视",CCTV-13 [1920x1080p|H264|25fps|3.29Mbps|563ms]
 http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd
-#EXTINF:-1 tvg-name="CCTV-13" group-title="央视",CCTV-13 [1920x1080i|H264|25fps|8.19Mbps|2048ms]
-http://222.223.41.27:8888/hls/13/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|5.59Mbps|2333ms]
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV13.png" group-title="央视",CCTV-13 [1920x1080i|H264|25fps|8.66Mbps|2004ms]
+http://101.66.195.168:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-13" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV13.png" group-title="央视",CCTV-13 [1920x1080i|H264|25fps|8.66Mbps|2074ms]
+http://101.66.194.149:9901/tsfile/live/0013_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|9.6Mbps|3367ms]
+http://122.136.195.178:8085/hls/14/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV14.png" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|7.79Mbps|2015ms]
+http://101.66.198.56:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV14.png" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|7.79Mbps|2235ms]
+http://101.66.194.149:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV14.png" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|7.79Mbps|3662ms]
+http://101.66.199.59:9901/tsfile/live/0014_1.m3u8?key=txiptv&playlive=0&authid=0
+#EXTINF:-1 tvg-name="CCTV-14" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV14.png" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|5.59Mbps|4521ms]
 https://event.pull.hebtv.com/jishi/cp2.m3u8
-#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|4.36Mbps|2986ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080p|H264|25fps|2.86Mbps|208ms]
-http://74.91.26.218:82/live/cctv14hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080i|H264|25fps|8.65Mbps|2649ms]
-http://58.54.146.106:85/tsfile/live/0014_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV-14" group-title="央视",CCTV-14 [1920x1080i|H264|25fps|7.96Mbps|3390ms]
-http://222.223.41.27:8888/hls/14/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV15.png" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|4.41Mbps|2417ms]
+#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|10.37Mbps|3415ms]
+http://122.136.195.178:8085/hls/15/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|4.35Mbps|2830ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV15.png" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|4.36Mbps|2828ms]
-https://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|3.75Mbps|243ms]
+#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080p|H264|25fps|3.16Mbps|429ms]
 http://74.91.26.218:82/live/cctv15hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-15" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV15.png" group-title="央视",CCTV-15 [1920x1080i|H264|25fps|9.11Mbps|6561ms]
-http://120.40.39.246:352/newlive/live/hls/16/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080i|H264|25fps|8.12Mbps|2429ms]
-http://222.223.41.27:8888/hls/15/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|10.66Mbps|4637ms]
+#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080i|H264|25fps|10.63Mbps|1774ms]
+http://120.211.62.180:8000/hls/15/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-15" group-title="央视",CCTV-15 [1920x1080i|H264|25fps|10.12Mbps|2205ms]
+http://27.129.145.110:4433/hls/15/index.m3u8
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|10.62Mbps|3771ms]
 http://122.136.195.178:8085/hls/16/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|4.43Mbps|3864ms]
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|4.53Mbps|5149ms]
 http://219.147.245.238:25480/newlive/live/hls/107/live.m3u8
-#EXTINF:-1 tvg-name="CCTV-16" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|3.86Mbps|1252ms]
+#EXTINF:-1 tvg-name="CCTV-16" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|3.95Mbps|1245ms]
 http://38.75.136.137:98/gslb/dsdqbv/cctv164k.m3u8?auth=test20251009
-#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|3.5Mbps|621ms]
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|3.67Mbps|435ms]
+http://107.150.60.122/live/cctv16hd.m3u8
+#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV16.png" group-title="央视",CCTV-16 [1920x1080p|H264|25fps|3.63Mbps|1016ms]
 http://204.12.221.218:8181/3m1080p/cctv16.m3u8
-#EXTINF:-1 tvg-name="CCTV-16" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV16.png" group-title="央视",CCTV-16 [1920x1080i|H264|25fps|10.28Mbps|2048ms]
-http://27.129.145.110:4433/hls/16/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV17.png" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|4.27Mbps|2547ms]
+#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|4.35Mbps|2662ms]
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-17-HQ/G_CCTV-17-HQ.m3u8
-#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|3.61Mbps|212ms]
+#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|3.5Mbps|448ms]
 http://74.91.26.218:82/live/cctv17hd.m3u8
-#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|3.5Mbps|574ms]
-http://173.208.212.130:8181/1080p/cctv17.m3u8
-#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV17.png" group-title="央视",CCTV-17 [1920x1080i|H264|25fps|10.46Mbps|1829ms]
+#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://raw.githubusercontent.com/CCSH/IPTV/refs/heads/main/logo/CCTV17.png" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|3.5Mbps|601ms]
+http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv17hd
+#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080p|H264|25fps|3.5Mbps|1095ms]
+http://204.12.221.218:8181/3m1080p/cctv17.m3u8
+#EXTINF:-1 tvg-name="CCTV-17" group-title="央视",CCTV-17 [1920x1080i|H264|25fps|10.5Mbps|2297ms]
 http://113.195.172.192:1808/hls/42/index.m3u8
-#EXTINF:-1 tvg-name="CCTV-17" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV17.png" group-title="央视",CCTV-17 [1920x1080i|H264|25fps|8.8Mbps|5131ms]
-http://218.104.239.114:9901/tsfile/live/0019_2.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|50fps|3.71Mbps|1388ms]
+#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|50fps|3.78Mbps|786ms]
 http://r.jdshipin.com/krMB5
-#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|3.33Mbps|3642ms]
+#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|3.47Mbps|3269ms]
 http://8.138.7.223/tv/cctvnews.php?id=cctv4k
-#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|3.16Mbps|404ms]
-http://104.152.209.49:8181/720p/cctv4k.m3u8
-#EXTINF:-1 tvg-name="CCTV-4K" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV4.png" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|2.82Mbps|448ms]
+#EXTINF:-1 tvg-name="CCTV-4K" tvg-logo="https://gitee.com/mytv-android/myTVlogo/raw/main/img/CCTV4.png" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|3.42Mbps|616ms]
 http://38.75.136.137:98/gslb/dsdqbv/cctv4k.m3u8?auth=test20251009
-#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1280x720p|H264|30fps|0.6Mbps|1497ms]
+#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1920x1080p|H264|25fps|3.15Mbps|362ms]
+http://104.152.209.49:8181/720p/cctv4k.m3u8
+#EXTINF:-1 tvg-name="CCTV-4K" group-title="央视",CCTV-4K [1280x720p|H264|30fps|0.37Mbps|2694ms]
 http://47.97.252.137:8088/daili/cctv4k.m3u8?line=0
-#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1920x1080p|H264|25fps|4.2Mbps|393ms]
+#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1920x1080p|H264|25fps|4.18Mbps|601ms]
 http://192.151.150.154/live/cctv8k.m3u8
-#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1920x1080p|H264|25fps|4.15Mbps|561ms]
+#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1920x1080p|H264|25fps|4.17Mbps|339ms]
 http://104.152.209.49:8181/720p/cctv8k.m3u8
-#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1280x720p|H264|30fps|0.69Mbps|773ms]
-http://38.75.136.137:98/gslb/dsdqpub/cctv8k.m3u8?auth=testpub
-#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|50fps|6.25Mbps|1637ms]
-http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/5CM5SY98BF24PL/830/index.m3u8
-#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|30fps|5.35Mbps|516ms]
+#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1280x720p|H264|30fps|1.1Mbps|2709ms]
+http://47.97.252.137:8088/tvlive/cctv8k.m3u8?node=4
+#EXTINF:-1 tvg-name="CCTV-8K" group-title="央视",CCTV-8K [1280x720p|H264|30fps|0.37Mbps|1525ms]
+http://198.204.228.26/live/cctv8k.m3u8
+#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|50fps|6.35Mbps|1293ms]
+http://sewv654wfcsdwfi87fwvgbngh.siauliairsavlt.pw/iptv/5CM5SY98BF24PL/9217/index.m3u8
+#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|30fps|5.46Mbps|783ms]
 https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8
-#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|30fps|2.57Mbps|2708ms]
+#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|30fps|2.78Mbps|2082ms]
 https://cdn-6.nxplay.com.br/CGTN/index.m3u8
-#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|29.97fps|4.43Mbps|742ms]
+#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|29.97fps|4.46Mbps|408ms]
 https://fastlive.cctvplus.com/out/v1/2b3d8a0c805d437f9dc85b764c2ac599/index.m3u8
-#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|25fps|4.11Mbps|576ms]
+#EXTINF:-1 tvg-name="CGTN" group-title="央视",CGTN [1920x1080p|H264|25fps|4.52Mbps|573ms]
 https://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
-#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|30fps|4.9Mbps|872ms]
+#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|30fps|5.5Mbps|551ms]
 https://amg00405-rakutentv-cgtndocumentary-rakuten-0ql8j.amagi.tv/master.m3u8
-#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.67Mbps|768ms]
-https://english-livebkali.cgtn.com/live/doccgtn.m3u8
-#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.11Mbps|575ms]
+#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.52Mbps|685ms]
 http://english-livebkali.cgtn.com/live/doccgtn_0.m3u8
-#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.06Mbps|1298ms]
+#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.52Mbps|1421ms]
+https://english-livebkali.cgtn.com/live/doccgtn.m3u8
+#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.29Mbps|1752ms]
 https://english-liveali.cgtn.com/hls/yypdjlctzb/playlist.m3u8
-#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.06Mbps|1782ms]
+#EXTINF:-1 tvg-name="CGTN 纪录" group-title="央视",CGTN 纪录 [1920x1080p|H264|25fps|4.29Mbps|2091ms]
 https://english-liveali.cgtn.com/hls/yypdjlctzb/yypdjlctzbcd/playlist.m3u8
