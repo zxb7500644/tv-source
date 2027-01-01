@@ -1,37 +1,27 @@
 #EXTM3U x-tvg-url="https://epg.112114.xyz/eps.xml"
-#EXTINF:-1 tvg-name="CCTV-4K" tvg-logo="https://live.fanmingming.cn/tv/CCTV4K真4K.png" group-title="央视4K",CCTV-4K [3840x2160p|HEVC|50fps|10bit|HLG|37.8Mbps|5005ms|缓冲风险]
-http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8
-#EXTINF:-1 tvg-name="广东卫视4K" group-title="卫视4K",广东卫视4K [3840x2160p|HEVC|50fps|10bit|HLG|36.17Mbps|3471ms|缓冲风险]
-http://112.92.129.96:9898/hls/138/index.m3u8
-#EXTINF:-1 tvg-name="江苏卫视4K" group-title="卫视4K",江苏卫视4K [3840x2160p|H264|25fps|6.75Mbps|4570ms]
+#EXTINF:-1 tvg-name="江苏卫视4K" group-title="卫视4K",江苏卫视4K [3840x2160p|H264|25fps|6.5Mbps|4923ms]
 http://8.138.7.223/tv/jsws4k.php
-#EXTINF:-1 tvg-name="江苏卫视4K" group-title="卫视4K",江苏卫视4K [3840x2160p|H264|25fps|6.56Mbps|3643ms]
-http://8.138.7.223/so/tool/live/20261205082241_00012.m3u8
-#EXTINF:-1 tvg-name="河北卫视4K" group-title="卫视4K",河北卫视4K [3840x2160p|H264|25fps|7.43Mbps|2977ms]
+#EXTINF:-1 tvg-name="河北卫视4K" group-title="卫视4K",河北卫视4K [3840x2160p|H264|25fps|7.44Mbps|3253ms]
 https://event.pull.hebtv.com/live/live101.m3u8
-#EXTINF:-1 tvg-name="河北卫视4K" group-title="卫视4K",河北卫视4K [3840x2160p|H264|25fps|7.43Mbps|3022ms]
+#EXTINF:-1 tvg-name="河北卫视4K" group-title="卫视4K",河北卫视4K [3840x2160p|H264|25fps|7.44Mbps|3476ms]
 https://event.pull.hebtv.com:443/live/live101.m3u8
-#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.55Mbps|3254ms]
-https://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.55Mbps|3486ms]
-http://45.192.97.170:8880/play/6561.m3u8
-#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.55Mbps|3646ms]
+#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.44Mbps|2414ms]
 http://ali-xwl.cztv.com/live/channel4k2160p.m3u8
-#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.55Mbps|3776ms]
-http://8.138.7.223/so/tool/live/20261106161619_00001.m3u8
-#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.55Mbps|5234ms]
-https://bd-xwl.cztv.com/live/channel4k2160p.m3u8
-#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.69Mbps|3581ms]
-http://livepull-tcyzb.sztv.com.cn/4KBack.m3u8
-#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.69Mbps|6117ms]
-http://8.138.7.223/so/tool/live/20261124215141_00001.m3u8
-#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.69Mbps|6652ms]
+#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.44Mbps|2914ms]
+https://ali-xwl.cztv.com/live/channel4k2160p.m3u8
+#EXTINF:-1 tvg-name="浙江卫视4K" group-title="卫视4K",浙江卫视4K [3840x2160p|HEVC|50fps|7.44Mbps|4661ms]
+http://45.192.97.170:8880/play/6561.m3u8
+#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.69Mbps|6007ms]
 https://meilikeai.cn/3hvnwbnw
-#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|9.18Mbps|2493ms]
+#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.69Mbps|6453ms]
+http://8.138.7.223/so/tool/live/20261124215141_00001.m3u8
+#EXTINF:-1 tvg-name="深圳卫视4K" group-title="卫视4K",深圳卫视4K [3840x2160p|H264|25fps|5.23Mbps|4374ms]
+http://livepull-tcyzb.sztv.com.cn/4KBack.m3u8
+#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|8.71Mbps|3067ms]
 https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8
-#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|9.18Mbps|2612ms]
+#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|8.71Mbps|3756ms]
 http://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8
-#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|9.18Mbps|4014ms]
+#EXTINF:-1 tvg-name="苏州4K" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|8.71Mbps|4019ms]
 http://8.138.7.223/so/tool/live/20261205081440_00026.m3u8
-#EXTINF:-1 tvg-name="苏州4K" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/苏州4K.png" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|8.54Mbps|5767ms]
+#EXTINF:-1 tvg-name="苏州4K" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/苏州4K.png" group-title="卫视4K",苏州4K [3840x2160p|H264|25fps|8.3Mbps|3881ms]
 https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
